@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="standalone-section">
+    <div class="container">
+        <div class="section-header reveal visible">
+            <h2 class="section-title">Key <span class="text-gradient">Achievements</span></h2>
+            <div class="title-underline"></div>
+        </div>
+
+        <div class="achievements-grid standalone-grid">
+            <!-- Achievement 1 -->
+            <div class="achievement-card glass-card reveal visible">
+                <div class="ach-icon"><i class="fa-solid fa-award"></i></div>
+                <h3>College Rank</h3>
+                <p>Maintained a top 5% academic standing throughout the BCA degree program, securing consistent subject-matter distinction.</p>
+            </div>
+            
+            <!-- Achievement 2 -->
+            <div class="achievement-card glass-card reveal visible">
+                <div class="ach-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <h3>Placement Preparation</h3>
+                <p>Completed intensive training in Data Structures & Algorithms, operating systems, and DBMS. Solved coding drills successfully.</p>
+            </div>
+
+            <!-- Achievement 3 -->
+            <div class="achievement-card glass-card reveal visible">
+                <div class="ach-icon"><i class="fa-solid fa-microchip"></i></div>
+                <h3>AI Project Deployments</h3>
+                <p>Designed and launched two operational Python-based tools integrated with Gemini and OpenAI interfaces, proving active tech adaptation.</p>
+            </div>
+
+            <!-- Achievement 4 -->
+            <div class="achievement-card glass-card reveal visible">
+                <div class="ach-icon"><i class="fa-solid fa-people-group"></i></div>
+                <h3>Technical Workshops</h3>
+                <p>Led a student development circle on "Introduction to Prompt Engineering & GenAI," guiding over 40+ peers in hands-on LLM operations.</p>
+            </div>
+
+            <!-- Achievement 5 -->
+            <div class="achievement-card glass-card reveal visible">
+                <div class="ach-icon"><i class="fa-solid fa-code-commit"></i></div>
+                <h3>Coding Consistency</h3>
+                <p>Solved over 200+ procedural and algorithmic challenges across LeetCode, HackerRank, and GeeksforGeeks platforms.</p>
+            </div>
+        </div>
+        
+        <div class="standalone-back-actions">
+            <a href="/#achievements" class="button-primary"><i class="fa-solid fa-house"></i> View on Home Page</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

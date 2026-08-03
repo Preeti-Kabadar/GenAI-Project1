@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-labelledby="title desc">
+  <title>Profile Image Placeholder</title>
+  <desc>Abstract profile illustration with warm tones</desc>
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a17d63" />
+      <stop offset="100%" stop-color="#3b2a24" />
+    </linearGradient>
+    <radialGradient id="face" cx="50%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="#f9e1ca" />
+      <stop offset="100%" stop-color="#d8b29b" />
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#grad)" rx="40" />
+  <circle cx="300" cy="280" r="120" fill="url(#face)" />
+  <path d="M180 520c40 80 120 110 180 110s140-40 180-110" fill="#d8b29b" />
+  <path d="M260 260c20-50 80-50 100 0" fill="none" stroke="#7a5b50" stroke-width="18" stroke-linecap="round" />
+  <circle cx="255" cy="260" r="16" fill="#7a5b50" />
+  <circle cx="345" cy="260" r="16" fill="#7a5b50" />
+  <path d="M240 330c20 16 60 16 80 0" fill="none" stroke="#7a5b50" stroke-width="12" stroke-linecap="round" />
+  <circle cx="300" cy="520" r="20" fill="#f9e1ca" />
+  <rect x="180" y="640" width="240" height="80" rx="40" fill="#8a6f5c" />
+</svg>

@@ -1,0 +1,100 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="standalone-section">
+    <div class="container">
+        <div class="section-header reveal visible">
+            <h2 class="section-title">My <span class="text-gradient">Projects</span></h2>
+            <div class="title-underline"></div>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="project-filters reveal visible">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="java">Java</button>
+            <button class="filter-btn" data-filter="web">Web Development</button>
+            <button class="filter-btn" data-filter="ai">AI / GenAI</button>
+        </div>
+
+        <div class="projects-grid standalone-grid">
+            <!-- Project 1 -->
+            <div class="project-card glass-card reveal visible" data-category="ai web">
+                <div class="project-image-wrapper">
+                    <div class="project-placeholder-image proj-gradient-1">
+                        <i class="fa-solid fa-route"></i>
+                        <span>PathWise AI</span>
+                    </div>
+                </div>
+                <div class="project-details">
+                    <span class="project-meta-category">AI / Web</span>
+                    <h3>PathWise AI</h3>
+                    <p>AI-powered placement roadmap platform that guides students from beginner to placement-ready using personalized roadmaps and AI assistance.</p>
+                    <div class="project-tech-tags">
+                        <span>Python</span>
+                        <span>Flask</span>
+                        <span>LangChain</span>
+                        <span>SQLite</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-project-link"><i class="fa-brands fa-github"></i> Code</a>
+                        <a href="#" class="btn-project-link btn-demo"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card glass-card reveal visible" data-category="ai">
+                <div class="project-image-wrapper">
+                    <div class="project-placeholder-image proj-gradient-2">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                        <span>AI Interview Coach</span>
+                    </div>
+                </div>
+                <div class="project-details">
+                    <span class="project-meta-category">Artificial Intelligence</span>
+                    <h3>AI Interview Coach</h3>
+                    <p>AI-powered interview preparation system that asks technical and HR questions, records responses, and provides comprehensive feedback.</p>
+                    <div class="project-tech-tags">
+                        <span>Python</span>
+                        <span>Gemini API</span>
+                        <span>Flask</span>
+                        <span>JS (WebAudio)</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-project-link"><i class="fa-brands fa-github"></i> Code</a>
+                        <a href="#" class="btn-project-link btn-demo"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card glass-card reveal visible" data-category="java web">
+                <div class="project-image-wrapper">
+                    <div class="project-placeholder-image proj-gradient-3">
+                        <i class="fa-solid fa-address-card"></i>
+                        <span>Student Portfolio</span>
+                    </div>
+                </div>
+                <div class="project-details">
+                    <span class="project-meta-category">Java / Web</span>
+                    <h3>Student Portfolio Website</h3>
+                    <p>A highly responsive portfolio website showcasing credentials, skills, projects, and contact information with an SQLite backend.</p>
+                    <div class="project-tech-tags">
+                        <span>Python</span>
+                        <span>Flask</span>
+                        <span>HTML5/CSS3</span>
+                        <span>SQLite</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-project-link"><i class="fa-brands fa-github"></i> Code</a>
+                        <a href="#" class="btn-project-link btn-demo"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="standalone-back-actions">
+            <a href="/#projects" class="button-primary"><i class="fa-solid fa-house"></i> View on Home Page</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

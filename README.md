@@ -13,6 +13,7 @@ A modern, responsive, and premium personal portfolio website designed for a BCA 
 - **REST API Form Integration**: Submit messages via a backend API endpoint (`/api/contact`) that runs client-side validations and inserts records into a local SQLite database.
 - **Standalone Views**: In addition to the single-page home scrolling container, standalone page routes are supported (e.g. `/about`, `/projects`) displaying section details in isolation.
 - **Responsive Layout**: Designed for mobile viewports, tablets, and desktop resolutions.
+- **🤖 AI Portfolio Chatbot**: Floating chatbot widget powered by **Groq (LLaMA 3 · Free Tier)** that answers visitor questions about Preeti's skills, projects, education, certifications, and achievements. Features typing indicators, quick-reply suggestion chips, conversation history, and a clear button.
 
 ---
 
@@ -21,7 +22,9 @@ A modern, responsive, and premium personal portfolio website designed for a BCA 
 - **Frontend**: HTML5, CSS3, JavaScript (Vanilla), Font Awesome Icons, Google Fonts (Poppins).
 - **Backend**: Python, Flask (MVC Pattern).
 - **Database**: SQLite3.
+- **AI Chatbot**: Groq API (LLaMA 3.1 · `llama-3.1-8b-instant` · Free Tier).
 - **Env Manager**: `uv` (Fast package installer and manager).
+- **Config**: `python-dotenv` for secure API key management.
 
 ---
 
@@ -45,8 +48,9 @@ portfolio/
 │   ├── certification.html   # Standalone Credentials list
 │   ├── achievements.html    # Standalone Accomplishments
 │   └── contact.html         # Standalone Contact page
+├── .env                     # Environment variables (GROQ_API_KEY) — NOT committed to git
 └── frontend/                # Static assets folder
-    ├── styles.css           # Global custom stylesheet
+    ├── styles.css           # Global custom stylesheet (includes chatbot widget styles)
     ├── script.js            # Front-end script (typing, animations, AJAX form)
     ├── resume.pdf           # Downloadable placeholder resume
     └── IMG_20260529_...jpg  # Hero profile image
@@ -64,6 +68,11 @@ Make sure you have Python 3.9+ and `uv` installed. If you do not have `uv`, inst
 ```bash
 pip install uv
 ```
+
+You also need a **free Groq API key** for the AI chatbot:
+1. Go to [https://console.groq.com/](https://console.groq.com/) and sign up (free).
+2. Create an API key from the **API Keys** section.
+3. Copy your key for the next step.
 
 ### 1. Clone the Project
 Navigate to your desired directory and place the files inside.
@@ -85,12 +94,24 @@ source .venv/bin/activate
 uv pip install -r requirements.txt
 ```
 
-### 3. Run the Server
+### 3. Configure the Groq API Key
+
+Copy the `.env` file template and add your key:
+```bash
+# Edit .env and replace the placeholder with your real Groq API key
+# GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+> ⚠️ **Never commit your `.env` file** — it is already listed in `.gitignore`.
+
+### 4. Run the Server
 Launch the Flask development server:
 ```bash
 python main.py
 ```
 By default, the application will initialize the SQLite database table and start running on **`http://127.0.0.1:5000/`**.
+
+The **AI Chatbot** widget will appear as a floating button (💬) at the bottom-right of the homepage.
 
 ---
 
@@ -113,6 +134,31 @@ The server processes, sanitizes, and persists the data using the `Contact` model
   "message": "Message sent successfully."
 }
 ```
+
+---
+
+## 🤖 AI Chatbot API Endpoint
+
+The chatbot sends a `POST` request to `/api/chat` with the following schema:
+```json
+{
+  "message": "What are Preeti's top skills?",
+  "history": [
+    { "role": "user", "content": "previous question" },
+    { "role": "assistant", "content": "previous answer" }
+  ]
+}
+```
+
+The server calls the **Groq API** (`llama-3.1-8b-instant`) with a detailed system prompt about Preeti and returns:
+```json
+{
+  "success": true,
+  "reply": "Preeti's top skills include Java (90%), HTML5/CSS3 (90%), Prompt Engineering (90%)..."
+}
+```
+
+Conversation history is passed per-request (stateless server), with a max of 20 previous messages to stay within token limits.
 
 ---
 

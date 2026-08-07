@@ -3,6 +3,9 @@
 venv/
 ENV/
 
+# Environment variables (API keys — never commit!)
+.env
+
 # Python cache files
 __pycache__/
 *.py[cod]

@@ -9,7 +9,7 @@ print("API Key loaded:", bool(api_key))
 try:
     client = Groq(api_key=api_key)
     response = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
+        model="groq/compound-mini",
         messages=[{"role": "user", "content": "Hello"}],
         max_tokens=512,
         temperature=0.7,

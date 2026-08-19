@@ -145,7 +145,7 @@ def register_routes(app):
             messages.append({"role": "user", "content": user_message})
 
             response = client.chat.completions.create(
-                model="llama-3.1-8b-instant",  # Free tier model on Groq
+                model="groq/compound-mini",  # Free tier model on Groq
                 messages=messages,
                 max_tokens=512,
                 temperature=0.7,
